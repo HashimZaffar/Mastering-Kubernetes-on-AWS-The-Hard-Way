@@ -22,5 +22,8 @@ kubeconfigs/*
 .env
 *.env
 
+# Project-local tool installs
+.local/
+
 # macOS
 .DS_Store

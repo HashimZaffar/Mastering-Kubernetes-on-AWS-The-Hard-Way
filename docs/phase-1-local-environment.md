@@ -14,6 +14,26 @@ Prepare the local machine to provision AWS infrastructure, generate Kubernetes c
 - jq
 - Git
 
+## Local Tool Path
+
+This workstation could not install Homebrew because the current macOS user does not have Administrator/sudo rights. The required tools were installed into the project-local `.local/bin` directory instead.
+
+Before running Phase 1 or Phase 2 commands from this repository, activate the local tool path:
+
+```bash
+. scripts/use-local-tools.sh
+```
+
+Then verify the tools:
+
+```bash
+aws --version
+terraform version
+kubectl version --client
+cfssl version
+cfssljson --version
+```
+
 ## Current Setup Notes
 
 Use these checks before moving to Phase 2:
@@ -37,12 +57,27 @@ git status
 Configure AWS credentials manually after installing the AWS CLI:
 
 ```bash
+. scripts/use-local-tools.sh
 aws configure
 ```
 
 Use an IAM user intended for this learning project. For a learning environment, `AdministratorAccess` is the simplest policy, but production setups should use least privilege.
 
 Never commit AWS credentials, private keys, Terraform state, or kubeconfig secrets.
+
+Recommended values for this lab:
+
+```text
+Default region name: us-east-1
+Default output format: json
+```
+
+After configuration, confirm the identity:
+
+```bash
+aws sts get-caller-identity
+aws configure get region
+```
 
 ## Phase 1 Completion Criteria
 
